@@ -22,7 +22,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const AUDIO_REL = 'assets/musics/ambient';
 const AUDIO_DIR = join(ROOT, AUDIO_REL);
 const REPO = 'herveDarritchon/au-nom-de-la-horde-audio';
-const ID = 'au-nom-de-la-horde-audio';
+const ID = 'cof2-au-nom-de-la-horde-audio';
 const VERSION_DEFAULT = '1.0.0';
 const MAX_GITHUB_ASSET = 2 * 1024 ** 3;
 
@@ -106,7 +106,7 @@ async function main() {
   console.log(`Fichiers OGG  : ${files.length}`);
   console.log(`Taille        : ${(totalBytes / 1024 ** 2).toFixed(1)} Mio`);
   console.log(`Publication   : ${REPO} — v${version}`);
-  console.log('Chemins Foundry : modules/au-nom-de-la-horde-audio/assets/musics/ambient/...');
+  console.log('Chemins Foundry : modules/cof2-au-nom-de-la-horde-audio/assets/musics/ambient/...');
   if (check) { console.log('Contrôle OK. Aucune modification.'); return; }
 
   if (!hasProgram('zip') || !hasProgram('unzip')) die('zip et unzip doivent être installés.');

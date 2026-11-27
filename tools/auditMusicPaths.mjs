@@ -14,7 +14,7 @@ import { resolve, dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const TO = 'au-nom-de-la-horde-audio';
+const TO = 'cof2-au-nom-de-la-horde-audio';
 const SKIP_DIRS = new Set(['.git', 'node_modules', 'dist', '.pnpm', 'coverage', '.next', '.turbo', 'build', '.cache']);
 const EXT = new Set(['.js','.mjs','.cjs','.ts','.tsx','.json','.jsonl','.html','.hbs','.css','.md','.yml','.yaml','.txt']);
 function die(s) { console.error(`ERREUR : ${s}`); process.exit(1); }

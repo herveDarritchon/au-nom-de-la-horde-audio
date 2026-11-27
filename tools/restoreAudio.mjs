@@ -19,7 +19,7 @@ import { spawnSync } from 'node:child_process';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const REPO = 'herveDarritchon/au-nom-de-la-horde-audio';
-const FILENAME = 'au-nom-de-la-horde-audio.zip';
+const FILENAME = 'cof2-au-nom-de-la-horde-audio.zip';
 const AUDIO = join(ROOT, 'assets/musics/ambient');
 function die(message) { console.error(`ERREUR : ${message}`); process.exitCode = 1; }
 function run(program, args) {

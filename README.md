@@ -2,7 +2,7 @@
 
 Répertoire source exact : `assets/musics/ambient/{durotar,official}/` dans le dépôt principal.
 Dépôt cible des GitHub Releases : `herveDarritchon/au-nom-de-la-horde-audio`.
-Module Foundry audio : `au-nom-de-la-horde-audio`.
+Module Foundry audio : `cof2-au-nom-de-la-horde-audio` (le dossier `modules/` doit porter exactement ce nom).
 
 ## Prérequis
 
@@ -26,7 +26,7 @@ node tools/releaseAudio.mjs --version 1.0.0 --publish
 `--check` vérifie la présence de vrais OGG et détecte les pointeurs LFS.
 Sans `--publish`, le script prépare et vérifie une archive localement ; il ne publie rien.
 Pour une future version, utiliser par exemple `--version 1.0.1`.
-L'archive de version stable s'appelle `au-nom-de-la-horde-audio.zip`.
+L'archive de version stable s'appelle `cof2-au-nom-de-la-horde-audio.zip`.
 
 ## Références dans le code
 
@@ -56,7 +56,7 @@ Dépendance à ajouter **sans écraser** les autres champs du `module.json` prin
 
 ```json
 {
-  "id": "au-nom-de-la-horde-audio",
+  "id": "cof2-au-nom-de-la-horde-audio",
   "type": "module",
   "manifest": "https://github.com/herveDarritchon/au-nom-de-la-horde-audio/releases/latest/download/module.json"
 }
@@ -64,7 +64,7 @@ Dépendance à ajouter **sans écraser** les autres champs du `module.json` prin
 
 Placer cet objet dans `relationships.requires` (tableau existant ou nouveau).
 Les références des musiques doivent devenir :
-`modules/au-nom-de-la-horde-audio/assets/musics/ambient/...`.
+`modules/cof2-au-nom-de-la-horde-audio/assets/musics/ambient/...`.
 Tester l'installation dans un Foundry vierge et les playlists avant de retirer LFS.
 
 ## Débrancher Git LFS APRES validation
