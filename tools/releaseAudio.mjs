@@ -23,7 +23,7 @@ const AUDIO_REL = 'assets/musics/ambient';
 const AUDIO_DIR = join(ROOT, AUDIO_REL);
 const REPO = 'herveDarritchon/au-nom-de-la-horde-audio';
 const ID = 'cof2-au-nom-de-la-horde-audio';
-const VERSION_DEFAULT = '1.0.0';
+const VERSION_DEFAULT = '1.1.0';
 const MAX_GITHUB_ASSET = 2 * 1024 ** 3;
 
 function die(message) { console.error(`ERREUR : ${message}`); process.exit(1); }
@@ -106,7 +106,7 @@ async function main() {
   console.log(`Fichiers OGG  : ${files.length}`);
   console.log(`Taille        : ${(totalBytes / 1024 ** 2).toFixed(1)} Mio`);
   console.log(`Publication   : ${REPO} — v${version}`);
-  console.log('Chemins Foundry : modules/cof2-au-nom-de-la-horde-audio/assets/musics/ambient/...');
+  console.log('Chemins Foundry : modules/cof2-au-nom-de-la-horde-audio/assets/musics/ambient/{durotar,official,medley}/...');
   if (check) { console.log('Contrôle OK. Aucune modification.'); return; }
 
   if (!hasProgram('zip') || !hasProgram('unzip')) die('zip et unzip doivent être installés.');
@@ -133,7 +133,7 @@ async function main() {
     console.log('Archive existante réutilisée après vérification (chemins, manifeste et dates de modification).');
   } else {
     await writeFile(manifestPath, JSON.stringify(getManifest(version), null, 2) + '\n');
-    // Préserve exactement l'arborescence assets/musics/ambient/{durotar,official}/.
+    // Préserve exactement l'arborescence assets/musics/ambient/{durotar,official,medley}/.
     run('zip', ['-q', '-X', '-0', zipPath, ...files.map(f => relative(ROOT, f))]);
     run('zip', ['-q', '-X', '-0', '-j', zipPath, manifestPath]);
   }
@@ -148,6 +148,8 @@ async function main() {
   const archiveBytes = (await stat(zipPath)).size;
   if (archiveBytes >= MAX_GITHUB_ASSET)
     die('Archive >= 2 Gio : GitHub Releases refuse cet asset. Prévoir plusieurs archives/modules.');
+  if (archiveBytes > MAX_GITHUB_ASSET * 0.9)
+    console.warn(`ATTENTION : archive à ${(archiveBytes / MAX_GITHUB_ASSET * 100).toFixed(0)} % de la limite GitHub (2 Gio).`);
   console.log(`Archive créée : ${zipPath}`);
   console.log(`Taille ZIP    : ${(archiveBytes / 1024 ** 2).toFixed(1)} Mio`);
   console.log(`Manifeste     : ${manifestPath}`);
@@ -162,7 +164,7 @@ async function main() {
   console.log('Création de la GitHub Release…');
   run('gh', ['release', 'create', `v${version}`, manifestPath, zipPath,
     '--repo', REPO, '--title', `Au Nom de la Horde — Audio v${version}`,
-    '--notes', 'Publication de la bibliothèque musicale du module Au Nom de la Horde.'],
+    '--notes', 'Bibliothèque musicale du module Au Nom de la Horde. Ajout du répertoire medley (Midnight_Official_Soundtrack_Complete, Music_Soundtracks_World_of_Warcraft).'],
     { stdio: 'inherit' });
   console.log(`Release publiée : https://github.com/${REPO}/releases/tag/v${version}`);
 }

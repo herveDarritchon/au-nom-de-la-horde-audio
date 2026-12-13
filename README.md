@@ -1,6 +1,6 @@
 # Migration audio « Au Nom de la Horde » (Foundry VTT)
 
-Répertoire source exact : `assets/musics/ambient/{durotar,official}/` dans le dépôt principal.
+Répertoire source exact : `assets/musics/ambient/{durotar,official,medley}/` dans le dépôt principal.
 Dépôt cible des GitHub Releases : `herveDarritchon/au-nom-de-la-horde-audio`.
 Module Foundry audio : `cof2-au-nom-de-la-horde-audio` (le dossier `modules/` doit porter exactement ce nom).
 
@@ -19,13 +19,14 @@ Ignorer le répertoire de sortie en ajoutant `/dist/audio-release/` au `.gitigno
 
 ```sh
 node tools/releaseAudio.mjs --check
-node tools/releaseAudio.mjs --version 1.0.0
-node tools/releaseAudio.mjs --version 1.0.0 --publish
+node tools/releaseAudio.mjs --version 1.1.0
+node tools/releaseAudio.mjs --version 1.1.0 --publish
 ```
 
 `--check` vérifie la présence de vrais OGG et détecte les pointeurs LFS.
 Sans `--publish`, le script prépare et vérifie une archive localement ; il ne publie rien.
-Pour une future version, utiliser par exemple `--version 1.0.1`.
+Version courante : 1.1.0 (ajout de `medley/`). Pour une future version, utiliser par exemple `--version 1.1.1`.
+Taille de l'archive ~1,8 Gio pour une limite GitHub de 2 Gio par asset (avertissement au-delà de 90 %). Les pistes doivent être en `.ogg` (pas `.opus`).
 L'archive de version stable s'appelle `cof2-au-nom-de-la-horde-audio.zip`.
 
 ## Références dans le code
@@ -79,4 +80,5 @@ Important : cela ne supprime PAS les anciens objets LFS déjà stockés côté G
 ## Droits de distribution
 
 Les noms indiquent des pistes musicales originales de World of Warcraft.
+Les dossiers `medley/` proviennent de compilations (type YouTube) : vérifier aussi ces droits.
 Vérifier les droits de redistribution de ces enregistrements **avant de publier publiquement** l'archive.
